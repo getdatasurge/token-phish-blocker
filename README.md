@@ -85,4 +85,3 @@ per-project via `pi config`.
 ---
 
 MIT © [getdatasurge](https://github.com/getdatasurge) · [issues](https://github.com/getdatasurge/token-phish-blocker/issues)
-</content>

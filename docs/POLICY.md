@@ -34,4 +34,3 @@ proves this policy is actually operating, and it drives a live counter in the
 status line. Do not call it for ordinary planned implementation work — only
 for the "I would have surfaced this as a limitation but I'm fixing it instead"
 pattern.
-</content>
