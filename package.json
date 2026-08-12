@@ -1,6 +1,6 @@
 {
   "name": "token-phish-blocker",
-  "version": "1.1.1",
+  "version": "1.1.2",
   "description": "Always-on anti-hedging policy for the Pi coding agent — auto-fix instead of caveat, with a mandatory audit trail and a live status-line counter.",
   "keywords": [
     "pi-package",
@@ -11,13 +11,22 @@
     "anti-hedging"
   ],
   "license": "MIT",
-  "author": "getdatasurge",
+  "type": "module",
+  "author": {
+    "name": "getdatasurge",
+    "url": "https://github.com/getdatasurge"
+  },
   "repository": {
     "type": "git",
     "url": "git+https://github.com/getdatasurge/token-phish-blocker.git"
   },
   "homepage": "https://github.com/getdatasurge/token-phish-blocker#readme",
-  "bugs": "https://github.com/getdatasurge/token-phish-blocker/issues",
+  "bugs": {
+    "url": "https://github.com/getdatasurge/token-phish-blocker/issues"
+  },
+  "engines": {
+    "node": ">=20"
+  },
   "files": [
     "extensions",
     "docs/POLICY.md",
