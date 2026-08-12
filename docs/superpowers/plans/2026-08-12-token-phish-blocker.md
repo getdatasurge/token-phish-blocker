@@ -129,7 +129,7 @@ jobs:
       - run: npm test
 ```
 
-- [ ] **Step 7: Install and verify** — Run `npm install`, then `npm run check`. Expected: exits 0 (no source files yet). Note: `npm test` fails at this point (test doesn't exist) — that's Task 2.
+- [ ] **Step 7: Install and verify** — Run `npm install` (must succeed). Note: `npm run check` exits 2 with TS18003 ("no inputs found") until Task 2 adds source files, and `npm test` fails until Task 2 adds the test — both expected at this point; the tsc gate becomes meaningful in Task 2.
 
 - [ ] **Step 8: Commit** — `git add -A && git commit -m "chore: scaffold pi package"`
 
