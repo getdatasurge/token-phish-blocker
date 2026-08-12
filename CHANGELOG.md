@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.1.0 — 2026-08-12
+
+- `TPB_NO_STATUS=1` hides the footer counter (policy injection and audit log unaffected)
+- README: dedicated status-line section with examples and behavior table
+
 ## 1.0.0 — 2026-08-12
 
 Initial release.

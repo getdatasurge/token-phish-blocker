@@ -64,7 +64,31 @@ Example:
 2026-08-12T03:14:07.221Z	/home/user/projects/api	added missing null check in parseConfig() that would have crashed on empty input
 ```
 
-The footer shows a live counter for the current session, e.g. `🎣 TPB · 3 fixes`.
+## The status line
+
+The moment a session starts, the footer shows the counter at zero — that's
+your proof the policy is injected and active:
+
+```
+🎣 TPB · 0 fixes
+```
+
+Each `token_phish_blocker_log` call ticks it up live, so by the end of a
+session you can see exactly how many caveats became fixes instead:
+
+```
+🎣 TPB · 3 fixes
+```
+
+| Situation | What you see |
+| --- | --- |
+| Fresh session | `🎣 TPB · 0 fixes` — policy injected, nothing logged yet |
+| After auto-fixes | `🎣 TPB · N fixes`, updating the moment each fix lands |
+| Headless (`pi -p "..."`) | No status line — the audit log still gets every entry |
+| `TPB_NO_STATUS=1` | Counter hidden — policy and audit log keep working |
+
+Nothing to install or configure — the status-line helper ships inside the
+extension and registers itself on session start.
 
 ## Customizing the policy
 
@@ -81,6 +105,9 @@ The only writes are to the local log file.
 
 **How do I turn it off?** `pi remove npm:token-phish-blocker`, or disable it
 per-project via `pi config`.
+
+**How do I hide the status counter?** Set `TPB_NO_STATUS=1` in your
+environment. The policy injection and audit log keep working.
 
 ---
 

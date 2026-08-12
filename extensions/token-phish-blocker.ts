@@ -10,7 +10,8 @@
  *      model to call for every auto-fix. Each call appends a line to
  *      ~/.pi/agent/token-phish-blocker.log — a durable audit trail.
  *   3. Render a live 🎣 TPB · N fixes counter in the footer, so the policy
- *      being "on" is directly observable, not just asserted.
+ *      being "on" is directly observable, not just asserted. Set
+ *      TPB_NO_STATUS=1 to hide the counter (policy and logging unaffected).
  *
  * Every side effect is best-effort: disk or UI failure must never break the
  * session. The system-prompt injection is the only load-bearing path.
@@ -87,6 +88,8 @@ export default function tokenPhishBlocker(pi: ExtensionAPI) {
 
 	const setStatus = (ctx: StatusCtx | undefined) => {
 		try {
+			const optOut = process.env.TPB_NO_STATUS;
+			if (optOut && optOut !== "0") return;
 			if (!ctx || ctx.hasUI === false) return;
 			ctx.ui?.setStatus?.(STATUS_KEY, render());
 		} catch {

@@ -89,5 +89,18 @@ const brokenCtx = {
 const result2 = await tool.execute("call-2", { description: "second fix" }, undefined, undefined, brokenCtx);
 assert.equal(result2.content[0].text, "Logged fix #2.");
 
+// 6. TPB_NO_STATUS=1 hides the counter; logging and counting still work.
+statuses.clear();
+process.env.TPB_NO_STATUS = "1";
+start({ reason: "startup" }, fakeCtx);
+assert.equal(statuses.size, 0, "no status render when opted out");
+const result3 = await tool.execute("call-3", { description: "third fix" }, undefined, undefined, fakeCtx);
+assert.equal(result3.content[0].text, "Logged fix #3.");
+assert.equal(statuses.size, 0, "tool call renders no status when opted out");
+assert.equal(readFileSync(logPath, "utf8").trim().split("\n").length, 3, "all three fixes logged");
+delete process.env.TPB_NO_STATUS;
+start({ reason: "startup" }, fakeCtx);
+assert.equal(statuses.get("token-phish-blocker"), "🎣 TPB · 3 fixes", "status resumes when re-enabled");
+
 rmSync(fakeHome, { recursive: true, force: true });
 console.log("ALL SIMULATION CHECKS PASSED");
