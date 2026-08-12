@@ -1,6 +1,6 @@
 {
   "name": "token-phish-blocker",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "description": "Always-on anti-hedging policy for the Pi coding agent — auto-fix instead of caveat, with a mandatory audit trail and a live status-line counter.",
   "keywords": [
     "pi-package",

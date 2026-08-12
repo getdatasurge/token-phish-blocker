@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.1.1 — 2026-08-12
+
+- README: pi.dev catalog badge and direct link
+
 ## 1.1.0 — 2026-08-12
 
 - `TPB_NO_STATUS=1` hides the footer counter (policy injection and audit log unaffected)

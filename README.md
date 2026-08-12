@@ -3,6 +3,7 @@
 Always-on anti-hedging policy for the Pi coding agent — auto-fix instead of caveat.
 
 [![npm version](https://img.shields.io/npm/v/token-phish-blocker)](https://www.npmjs.com/package/token-phish-blocker)
+[![pi.dev catalog](https://img.shields.io/badge/pi.dev-catalog-blue)](https://pi.dev/packages/token-phish-blocker)
 [![MIT license](https://img.shields.io/badge/license-MIT-blue.svg)](./LICENSE)
 [![CI](https://github.com/getdatasurge/token-phish-blocker/actions/workflows/ci.yml/badge.svg)](https://github.com/getdatasurge/token-phish-blocker/actions/workflows/ci.yml)
 
@@ -11,6 +12,8 @@ Always-on anti-hedging policy for the Pi coding agent — auto-fix instead of ca
 ```
 pi install npm:token-phish-blocker
 ```
+
+Or browse it on the [pi.dev package catalog](https://pi.dev/packages/token-phish-blocker).
 
 From git, if you're not using npm:
 
